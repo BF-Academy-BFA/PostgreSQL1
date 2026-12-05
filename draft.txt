@@ -1,0 +1,231 @@
+exo1
+postgres=# \c ecole_sql
+You are now connected to database "ecole_sql" as user "postgres".
+ecole_sql=# INSERT INTO etudiant (nom, prenom, email, ville, date_naissance, moyenne_generale) VALUES ('Amegah', 'Kossi', 'kossi.amegah@mail.com', 'Lomé', '2002-03-14', 14.50), ('Mensah', 'Akouvi', NULL, 'Kara', '2001-11-02', 16.00), ('Dossou', 'Yao', 'yao.dossou@mail.com', 'Lomé', '2003-07-21', 9.75), ('Agbo', 'Afi', 'afi.agbo@mail.com', 'Sokodé', '2002-01-30', 12.25), ('Tchalla', 'Komi', 'komi.tchalla@mail.com', 'Kara', '2000-09-09', NULL), ('Amegah', 'Selom', 'selom.amegah@mail.com', 'Lomé', '2002-12-05', 17.50);
+INSERT 0 6
+ecole_sql=# Select * FROM etudiant;
+ id |   nom   | prenom |         email         | ville  | date_naissance | moyenne_generale
+----+---------+--------+-----------------------+--------+----------------+------------------
+  1 | Amegah  | Kossi  | kossi.amegah@mail.com | Lomé   | 2002-03-14     |            14.50
+  2 | Mensah  | Akouvi |                       | Kara   | 2001-11-02     |            16.00
+  3 | Dossou  | Yao    | yao.dossou@mail.com   | Lomé   | 2003-07-21     |             9.75
+  4 | Agbo    | Afi    | afi.agbo@mail.com     | Sokodé | 2002-01-30     |            12.25
+  5 | Tchalla | Komi   | komi.tchalla@mail.com | Kara   | 2000-09-09     |         
+  6 | Amegah  | Selom  | selom.amegah@mail.com | Lomé   | 2002-12-05     |            17.50
+(6 rows)
+
+javais dejà fais le TRUNCATE etudiant RESTART IDENTITY
+
+exo2
+a) ecole_sql=# SELECT * FROM etudiant WHERE moyenne_generale BETWEEN 12 AND 16;
+ id |  nom   | prenom |         email         | ville  | date_naissance | moyenne_generale
+----+--------+--------+-----------------------+--------+----------------+------------------
+  1 | Amegah | Kossi  | kossi.amegah@mail.com | Lomé   | 2002-03-14     |            14.50
+  2 | Mensah | Akouvi |                       | Kara   | 2001-11-02     |            16.00
+  4 | Agbo   | Afi    | afi.agbo@mail.com     | Sokodé | 2002-01-30     |            12.25
+
+b)ecole_sql=# SELECT * FROM etudiant WHERE ville IN ('Kara', 'Sokode');
+ id |   nom   | prenom |         email         | ville | date_naissance | moyenne_generale
+----+---------+--------+-----------------------+-------+----------------+------------------
+  2 | Mensah  | Akouvi |                       | Kara  | 2001-11-02     |            16.00
+  5 | Tchalla | Komi   | komi.tchalla@mail.com | Kara  | 2000-09-09     |          
+(2 rows)
+
+
+ecole_sql=# SELECT * FROM etudiant WHERE ville IN ('Kara', 'Sokodé');
+ id |   nom   | prenom |         email         | ville  | date_naissance | moyenne_generale
+----+---------+--------+-----------------------+--------+----------------+------------------
+  2 | Mensah  | Akouvi |                       | Kara   | 2001-11-02     |            16.00
+  4 | Agbo    | Afi    | afi.agbo@mail.com     | Sokodé | 2002-01-30     |            12.25
+  5 | Tchalla | Komi   | komi.tchalla@mail.com | Kara   | 2000-09-09     |         
+(3 rows)
+
+c) ecole_sql=# SELECT * FROM etudiant WHERE nom LIKE 'a%';
+ id | nom | prenom | email | ville | date_naissance | moyenne_generale
+----+-----+--------+-------+-------+----------------+------------------
+(0 rows)
+
+
+ecole_sql=# SELECT * FROM etudiant WHERE nom ILIKE 'a%';
+ id |  nom   | prenom |         email         | ville  | date_naissance | moyenne_generale
+----+--------+--------+-----------------------+--------+----------------+------------------
+  1 | Amegah | Kossi  | kossi.amegah@mail.com | Lomé   | 2002-03-14     |            14.50
+  4 | Agbo   | Afi    | afi.agbo@mail.com     | Sokodé | 2002-01-30     |            12.25
+  6 | Amegah | Selom  | selom.amegah@mail.com | Lomé   | 2002-12-05     |            17.50
+(3 rows)
+
+d)ecole_sql=# SELECT * FROM etudiant WHERE email IS NULL;
+ id |  nom   | prenom | email | ville | date_naissance | moyenne_generale
+----+--------+--------+-------+-------+----------------+------------------
+  2 | Mensah | Akouvi |       | Kara  | 2001-11-02     |            16.00
+(1 row)
+
+e) Je voulais avoir les etudiants de la ville de lomé ou de Kara qui ont une moyenne generale supperieur à 15 mais jai eu tous les etudiants de lomé ou les etudiants de kara qui ont une moyenne supererieur à 15
+ecole_sql=# SELECT nom, ville, moyenne_generale FROM etudiant WHERE ville = 'Lomé' OR ville = 'Kara' AND moyenne_generale > 15;
+  nom   | ville | moyenne_generale
+--------+-------+------------------
+ Amegah | Lomé  |            14.50
+ Mensah | Kara  |            16.00
+ Dossou | Lomé  |             9.75
+ Amegah | Lomé  |            17.50
+(4 rows)
+
+
+ecole_sql=# SELECT nom, ville, moyenne_generale FROM etudiant WHERE (ville = 'Lomé' OR ville = 'Kara') AND moyenne_generale > 15;
+  nom   | ville | moyenne_generale
+--------+-------+------------------
+ Mensah | Kara  |            16.00
+ Amegah | Lomé  |            17.50
+(2 rows)
+
+f)
+Menlsah n'apparaît pas parce qu'il n'a pas d'email alors que notre requête comparais seulement ceux qui ont un email 
+ecole_sql=# SELECT * FROM etudiant WHERE email <> 'yao.dossou@mail.com';
+ id |   nom   | prenom |         email         | ville  | date_naissance | moyenne_generale
+----+---------+--------+-----------------------+--------+----------------+------------------
+  1 | Amegah  | Kossi  | kossi.amegah@mail.com | Lomé   | 2002-03-14     |            14.50
+  4 | Agbo    | Afi    | afi.agbo@mail.com     | Sokodé | 2002-01-30     |            12.25
+  5 | Tchalla | Komi   | komi.tchalla@mail.com | Kara   | 2000-09-09     |         
+  6 | Amegah  | Selom  | selom.amegah@mail.com | Lomé   | 2002-12-05     |            17.50
+(4 rows)
+
+
+ecole_sql=# SELECT * FROM etudiant WHERE email <> 'yao.dossou@mail.com' OR email IS NULL;
+ id |   nom   | prenom |         email         | ville  | date_naissance | moyenne_generale
+----+---------+--------+-----------------------+--------+----------------+------------------
+  1 | Amegah  | Kossi  | kossi.amegah@mail.com | Lomé   | 2002-03-14     |            14.50
+  2 | Mensah  | Akouvi |                       | Kara   | 2001-11-02     |            16.00
+  4 | Agbo    | Afi    | afi.agbo@mail.com     | Sokodé | 2002-01-30     |            12.25
+  5 | Tchalla | Komi   | komi.tchalla@mail.com | Kara   | 2000-09-09     |         
+  6 | Amegah  | Selom  | selom.amegah@mail.com | Lomé   | 2002-12-05     |            17.50
+(5 rows)
+
+exo3
+ecole_sql=# SELECT nom, prenom, moyenne_generale, CASE
+ecole_sql-# WHEN moyenne_generale < 10 THEN 'Insuffisant'
+ecole_sql-# WHEN moyenne_generale BETWEEN 10 AND 11.99 THEN 'Passable'
+ecole_sql-# WHEN moyenne_generale BETWEEN 12 AND 13.99 THEN 'Assez bien'
+ecole_sql-# WHEN moyenne_generale BETWEEN 14 AND 15.99 THEN 'Bien'
+ecole_sql-# WHEN moyenne_generale >= 16 THEN 'Très bien'
+ecole_sql-# ELSE 'Non noté'
+ecole_sql-# END AS mention
+ecole_sql-# FROM etudiant;
+   nom   | prenom | moyenne_generale |   mention
+---------+--------+------------------+-------------
+ Amegah  | Kossi  |            14.50 | Bien
+ Mensah  | Akouvi |            16.00 | Très bien
+ Dossou  | Yao    |             9.75 | Insuffisant
+ Agbo    | Afi    |            12.25 | Assez bien
+ Tchalla | Komi   |                  | Non noté
+ Amegah  | Selom  |            17.50 | Très bien
+(6 rows)
+
+exo4
+a) ecole_sql=# UPDATE etudiant SET moyenne_generale = 11.50 WHERE nom = "Tchalla" RETURNING *;
+ERREUR:  la colonne « Tchalla » n'existe pas
+LINE 1: ...etudiant SET moyenne_generale = 11.50 WHERE nom = "Tchalla" ...
+                                                             ^
+ecole_sql=# UPDATE etudiant SET moyenne_generale = 11.50 WHERE nom = 'Tchalla' RETURNING *;
+ id |   nom   | prenom |         email         | ville | date_naissance | moyenne_generale
+----+---------+--------+-----------------------+-------+----------------+------------------
+  5 | Tchalla | Komi   | komi.tchalla@mail.com | Kara  | 2000-09-09     |            11.50
+(1 row)
+
+
+UPDATE 1
+
+b)ecole_sql=# UPDATE etudiant SET moyenne_generale = moyenne_generale + 3 WHERE ville = 'Lomé' RETURNING *;
+ERREUR:  la nouvelle ligne de la relation « etudiant » viole la contrainte de vérification « etudiant_moyenne_check »
+DETAIL:  La ligne en échec contient (6, Amegah, Selom, selom.amegah@mail.com, Lom', 2002-12-05, 20.50).
+
+La contrainte de vérification qui indique qu'une note ne doit pas être superieur à 20 est violé, Amegah selom a 17.50 ce qui fait qu ele + 3 sur sa moyenne lui fait un 20.50 depassant les 20
+
+ecole_sql=# UPDATE etudiant SET moyenne_generale = moyenne_generale + 3 CASE moyenne_generale WHERE moyenne_generale <= 17 WHERE ville = 'Lomé' RETURNING *;
+ERREUR:  erreur de syntaxe sur ou près de « CASE »
+LINE 1: ...diant SET moyenne_generale = moyenne_generale + 3 CASE moyen...
+                                                             ^
+ecole_sql=# UPDATE etudiant SET moyenne_generale = moyenne_generale + 3 WHERE ville = 'Lomé' AND moyenne_generale <= 17 RETURNING *;
+ id |  nom   | prenom |         email         | ville | date_naissance | moyenne_generale
+----+--------+--------+-----------------------+-------+----------------+------------------
+  1 | Amegah | Kossi  | kossi.amegah@mail.com | Lomé  | 2002-03-14     |            17.50
+  3 | Dossou | Yao    | yao.dossou@mail.com   | Lomé  | 2003-07-21     |            12.75
+(2 rows)
+
+c) javais pas lu le c)
+
+exo5
+ecole_sql=# BEGIN;
+BEGIN
+ecole_sql=*# DELETE FROM etudiant WHERE moyenne_generale < 10 RETURNING *;
+ id | nom | prenom | email | ville | date_naissance | moyenne_generale
+----+-----+--------+-------+-------+----------------+------------------
+(0 rows)
+
+
+DELETE 0
+ecole_sql=*# DELETE FROM etudiant WHERE moyenne_generale < 15 RETURNING *;
+ id |   nom   | prenom |         email         | ville  | date_naissance | moyenne_generale
+----+---------+--------+-----------------------+--------+----------------+------------------
+  4 | Agbo    | Afi    | afi.agbo@mail.com     | Sokodé | 2002-01-30     |            12.25
+  5 | Tchalla | Komi   | komi.tchalla@mail.com | Kara   | 2000-09-09     |            11.50
+  3 | Dossou  | Yao    | yao.dossou@mail.com   | Lomé   | 2003-07-21     |            12.75
+(3 rows)
+
+
+DELETE 3
+ecole_sql=*# ROLLBACK;
+ROLLBACK
+ecole_sql=# SELECT * FROM etudiant;
+ id |   nom   | prenom |         email         | ville  | date_naissance | moyenne_generale
+----+---------+--------+-----------------------+--------+----------------+------------------
+  2 | Mensah  | Akouvi |                       | Kara   | 2001-11-02     |            16.00
+  4 | Agbo    | Afi    | afi.agbo@mail.com     | Sokodé | 2002-01-30     |            12.25
+  6 | Amegah  | Selom  | selom.amegah@mail.com | Lomé   | 2002-12-05     |            17.50
+  5 | Tchalla | Komi   | komi.tchalla@mail.com | Kara   | 2000-09-09     |            11.50
+  1 | Amegah  | Kossi  | kossi.amegah@mail.com | Lomé   | 2002-03-14     |            17.50
+  3 | Dossou  | Yao    | yao.dossou@mail.com   | Lomé   | 2003-07-21     |            12.75
+(6 rows)
+
+jai plutot choisi 15 parce qu'il n'y a pas de note < 10 à cause du plus 3 qui a ete fait dans le UPDATE
+
+pourquoi faire un BEGIN ... ROLLBACK si on veut vraiment supprimer les donnees
+
+
+Exo6
+a) il manque le WHERE
+b) Le * n'a pas ça place
+c)le 12 dit venir avant le 16
+d) Il manque le returning parce quon sait pas si la mise à jour est bien faite ou pas
+
+
+Exo7
+. 
+. dans NUMERIC le 1er chiffre signifi la plage/taille du nombre, le 2eme signifi le nombre de chiffre derriere la virgule
+. Le RETURNING permet d'afficher la table apres le UPDATE
+
+EXO8
+1. il se passe rien
+2. b AND c
+3. Oui ils sont inclut, le 2eme naffiche rien, table vide
+4. LIKE : verifi la casse, ILIKE: insensible à la casse, LIKE est standard à SQL
+5. parce que un NULL n'est ni True ni False donc n'a pas de valeur, c'est vide different de zero
+6. Rien ne saffiche, lodre des when est important pout les parcourir tous, parce que ça execute le 1er ensuite le 2eme donc si le 1er englobe le reste ça va jamais descendre, raison pour la quelle on doit quitter le plus detailler au plus ouvert
+
+
+1. Toutes les lignes seront mises à jour
+SELECT * FROM etudiant WHERE ville <> 'Lomé';
+
+2. parce NULL est inconnu à et WHERE ne gardes que les lignes VRAIEs
+3. ecole_sql=# SELECT nom, prenom, moyenne_generale, CASE
+ecole_sql-# WHEN moyenne_generale IS NULL THEN 'Non noté'
+ecole_sql-# WHEN moyenne_generale < 10 THEN 'Insuffisant'
+ecole_sql-# WHEN moyenne_generale BETWEEN 10 AND 11.99 THEN 'Passable'
+ecole_sql-# WHEN moyenne_generale BETWEEN 12 AND 13.99 THEN 'Assez bien'
+ecole_sql-# WHEN moyenne_generale BETWEEN 14 AND 15.99 THEN 'Bien'
+ecole_sql-# WHEN moyenne_generale >= 16 THEN 'Très bien'
+ecole_sql-# ELSE 'Non noté'
+ecole_sql-# END AS mention
+ecole_sql-# FROM etudiant;
+
+4. 5 : chiffre total, 2: nbre de chiffre derriere le virgule
+5. considere que cest fait, je vaux pas aller lire
