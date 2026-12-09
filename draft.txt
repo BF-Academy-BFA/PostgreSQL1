@@ -5,3 +5,42 @@ INSERT INTO etudiant (nom, prenom, email, ville, date_naissance, moyenne_general
 ('Agbo', 'Afi', 'afi.agbo@mail.com', 'Sokodé', '2002-01-30', 12.25), 
 ('Tchalla', 'Komi', 'komi.tchalla@mail.com', 'Kara', '2000-09-09', NULL), 
 ('Amegah', 'Selom', 'selom.amegah@mail.com', 'Lomé', '2002-12-05', 17.50);
+
+exo2
+e) les nom qui nont pas de email seront ignorer 
+f) ça na pas fonctionn parce que les villes ne sont pas en toutesminuscule dans la BD
+
+exo3
+c) 3, 3.5, 1, 2.6, 2, 3, 2, 7/2 est une division entiere, 7/2.0 est une diviio decimale
+d) lerreur pointe sur non noté et dit que la syntaxe est incorrecte pour le type numeric parce le fonction compare le type du 1er argument avec le second et il doivent etre les même si non erreur
+e) SELECT 10 / NULLIF(0, 0); : NULL, SELECT 10 / 0; : erreur
+
+
+ex4
+
+
+exo5
+a) error, postgre peut pas deviner
+b) 15, 14
+c) 2027-01-04
+d) 
+
+exo6
+a) UPPER prend un argument c-a-d une colone, SELECT UPPER(nom), UPPER(prenom) FROM etudiant;
+b) Il manqu ele FROM SELECT nom FROM etudiant WHERE EXTRACT(YEAR FROM date_naissance) = 2002;
+c) La note de tchalla nest pas affiché
+c) 
+
+exo8
+COALESCE continue even if she meets NULL and at the SHowing replace eat by the second argument but they must have the same type, 
+COALESCE(moyenne_generale, 'N/A') fails because the 2 arguments dont have the same type the first is a NUMERIC and the second is a text.
+e.g: SELECT COALESCE(email, 'Missing') FROM etudiant;
+
+evaluation comprehension
+1. || let the all line when he meets NULL but CONCAT show the value he meets
+2. 3, 3.5
+3. date, timestamp
+4. je sai spas
+5. Renvoie null si le 2eme argument est rencontré
+6. met à jour tout la table, afficher les ligne quon veut modifier, ouvrir une transaction
+7. 5: nbre de chiffre total, 2: nbre de chiffre derriere la virgule, 999,99
